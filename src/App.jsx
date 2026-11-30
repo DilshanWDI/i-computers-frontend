@@ -1,0 +1,28 @@
+
+import { Routes } from 'react-router-dom'
+import { Route } from 'react-router-dom'
+import './App.css'
+import AdminPage from '../pages/adminpage'
+import Homepage from '../pages/homepage'
+import ProductCard from '../components/productCard'
+import TrendingProducts from '../components/trending'
+import Testpage from '../pages/test'
+
+function App() {
+
+
+  return (
+
+      <div className="w-full h-screen ">
+            <Routes>
+                  <Route path='/' element={<Homepage />} />
+                  <Route path="/admin/*" element={<AdminPage />} />
+                  <Route path="/test" element={<Testpage/>} />
+            </Routes>
+
+      </div>
+
+  )
+}
+
+export default App
