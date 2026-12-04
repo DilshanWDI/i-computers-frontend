@@ -7,6 +7,7 @@ import Homepage from '../pages/homepage'
 import ProductCard from '../components/productCard'
 import TrendingProducts from '../components/trending'
 import Testpage from '../pages/test'
+import LoginPage from '../pages/loginPage'
 
 function App() {
 
@@ -18,6 +19,7 @@ function App() {
                   <Route path='/' element={<Homepage />} />
                   <Route path="/admin/*" element={<AdminPage />} />
                   <Route path="/test" element={<Testpage/>} />
+                  <Route path="/login" element={<LoginPage/>} />
             </Routes>
 
       </div>
