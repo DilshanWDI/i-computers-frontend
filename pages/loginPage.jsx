@@ -1,6 +1,10 @@
 
 import axios from "axios";
 import { useState } from "react";
+// import toast, { useToasterStore } from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
+
 
 export default function LoginPage() {
 
@@ -9,6 +13,8 @@ export default function LoginPage() {
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState("");
+
+    const navigate = useNavigate()
 
     // Login function
     async function handleLogin(e) {
@@ -45,10 +51,14 @@ export default function LoginPage() {
             if (response.data.token) {
                 localStorage.setItem(
                     "token",
-                    response.data
+                      response.data.token
                 );
             }
-            if
+            if(response.data.isAdmin){
+                    navigate("/admin")
+            }else{
+                    navigate("/")
+            }
 
          
 
@@ -60,13 +70,15 @@ export default function LoginPage() {
 
             if (error.response) {
 
-                console.log("Status:", error.response.status);
+                // console.log("Status:", error.response.status);
 
-                console.log("Response:", error.response.data);
+                // console.log("Response:", error.response.data);
 
-                setErrorMessage(
-                    error.response.data.message || "Login failed"
-                );
+                // setErrorMessage(
+                //     error.response.data.message || "Login failed"
+                // );
+
+            toast.error(error.response.data.message)
 
             } else {
 

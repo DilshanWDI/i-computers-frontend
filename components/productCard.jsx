@@ -1,14 +1,18 @@
+import { Link } from "react-router-dom"
 
 export default function ProductCard(props) {
+
+    const product = props.product
+
     return (
-        <div className="group w-64 overflow-hidden rounded-2xl bg-white shadow-md 
+        <Link to="/overview" className="group w-64 overflow-hidden rounded-2xl bg-white shadow-md 
                         transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
 
             {/* Product Image */}
             <div className="relative overflow-hidden bg-gray-100 p-4">
                 <img
-                    src={props.image}
-                    alt={props.name}
+                    src={product.images[0]}
+                    alt={product.name}
                     className="h-48 w-full object-contain transition-transform 
                                duration-500 group-hover:scale-110"
                 />
@@ -32,23 +36,26 @@ export default function ProductCard(props) {
 
                 <h2 className="mb-2 truncate text-lg font-bold text-gray-800 
                                transition-colors group-hover:text-green-600">
-                    {props.name}
+                    {product.name}
                 </h2>
 
                 <p className="mb-3 text-sm text-gray-500">
-                    Premium quality product
+                    {product.description}
                 </p>
 
-                {/* Price */}
-                <div className="mb-4 flex items-center justify-between">
-                    <p className="text-xl font-bold text-green-700">
-                        Rs. {props.price}
-                    </p>
+                <div className="mb-4 flex flex-col items-start gap-1">
 
-                    <span className="text-sm text-yellow-500">
-                        ★★★★★
+                    {product.labelledPrice > product.price && (
+                        <span className="text-sm text-gray-400 line-through">
+                            Rs. {Number(product.labelledPrice).toLocaleString("en-LK")}
+                        </span>
+                    )}
+
+                    <span className="text-2xl font-bold text-indigo-600">
+                        Rs. {Number(product.price).toLocaleString("en-LK")}
                     </span>
-                </div>
+
+                </div>  
 
                 {/* Buy Button */}
                 <button className="w-full rounded-xl bg-green-600 py-3 
@@ -60,6 +67,6 @@ export default function ProductCard(props) {
                 </button>
 
             </div>
-        </div>
+        </Link>
     )
 }
