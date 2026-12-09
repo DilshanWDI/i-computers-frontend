@@ -1,0 +1,67 @@
+
+export function getCart() {
+
+    const cartString = localStorage.getItem("cart");
+
+    if (!cartString) {
+        localStorage.setItem("cart", JSON.stringify([]));
+        return [];
+    }
+
+    try {
+        return JSON.parse(cartString);
+    } catch (error) {
+        console.error("Cart parsing error:", error);
+        localStorage.setItem("cart", JSON.stringify([]));
+        return [];
+    }
+}
+
+export function addToCart(product, quantity) {
+
+    const cart = getCart();
+
+    const existingProductIndex = cart.findIndex(
+        (item) => item.product.prodctId == product.prodctId
+    );
+
+    if (existingProductIndex == -1) {
+
+        if (quantity > 0) {
+            cart.push({
+                product: {
+                    prodctId: product.prodctId,
+                    name: product.name,
+                    image: product.images[0],
+                    labelledPrice: product.labelledPrice,
+                    price: product.price
+                },
+                quantity: quantity
+            });
+        }
+
+    } else {
+
+        const newQty = cart[existingProductIndex].quantity + quantity;
+
+        if (newQty > 0) {
+            cart[existingProductIndex].quantity = newQty;
+        } else {
+            cart.splice(existingProductIndex, 1);
+        }
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+export function getCartTotal(cart) {
+
+    let total = 0
+    for (let i = 0; i < cart.length; i++) {
+        // total =total+cart[i].product.price*cart[i].quantity
+
+        total += cart[i].product.price * cart[i].quantity
+
+    }
+    return total;
+}

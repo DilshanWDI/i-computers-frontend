@@ -5,7 +5,7 @@ export default function ProductCard(props) {
     const product = props.product
 
     return (
-        <Link to="/overview" className="group w-64 overflow-hidden rounded-2xl bg-white shadow-md 
+        <Link to={"/overview/"+ product.prodctId} className="group w-64 overflow-hidden rounded-2xl bg-white shadow-md 
                         transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
 
             {/* Product Image */}
@@ -63,7 +63,7 @@ export default function ProductCard(props) {
                                    transition-all duration-300 
                                    hover:bg-green-700 hover:shadow-lg 
                                    active:scale-95">
-                    Add to Cart
+                    Add to Cartrs
                 </button>
 
             </div>

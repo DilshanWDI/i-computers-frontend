@@ -1,4 +1,6 @@
+import { BiCart } from "react-icons/bi";
 import { Link } from "react-router-dom";
+
 
 export default function Header() {
     return (
@@ -13,6 +15,11 @@ export default function Header() {
                     <Link to="/contact-us">Contact Us</Link>
                 
             </div>
+
+            <Link to="/cart" className="w-[100px] h-[100px] absolute right-10 flex justify-canter items-center">
+                <BiCart className="text-white text-3xl"/>
+            
+            </Link>
         </header> 
     )
 }
