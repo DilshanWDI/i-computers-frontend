@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import AdminProductPage from "./admin/adminProductPage";
 import AdminAddProductPage from "./admin/adminAddProductPage";
 import AdminEditProductPage from "./admin/adminEditProductPage";
+import AdminOrdersPage from "./admin/adminOrdersPage";
 
 
 export default function AdminPage() {
@@ -29,7 +30,7 @@ export default function AdminPage() {
                     </p>
 
                     <Link
-                        to="/admin/"
+                        to="/admin/orders"
                         className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-black font-medium hover:bg-white/10 transition-all duration-200"
                     >
                         <span>📊</span>
@@ -108,7 +109,7 @@ export default function AdminPage() {
                 {/* Page Content */}
                 <div className="p-8">
                     <Routes>
-                        <Route path="/" element={<h1>Order Dashboard</h1>} />
+                        <Route path="/orders" element={<AdminOrdersPage/>} />
                         <Route path="/products" element={<AdminProductPage />} />
                         <Route path="/addproduct" element={<AdminAddProductPage />} />
                         <Route path="/editproduct" element={<AdminEditProductPage />} />

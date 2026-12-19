@@ -4,6 +4,10 @@ import Productspage from "./productspage"
 import ProductOverviewPage from "./productOverview"
 import CartPage from "./cart"
 import CheckoutPage from "./checkout"
+import CustomerOrderpage from "./customerMyOrderPage"
+import SettingPage from "./settingspage"
+import BottomNavigationBar from "../components/bottomNavigationBar.jsx"
+import NotFound from "./notFoundPage.jsx"
 
 
 export default function Homepage() {
@@ -20,7 +24,12 @@ export default function Homepage() {
                     <Route path="/overview/:productId" element={<ProductOverviewPage/>} />
                     <Route path="/cart" element={<CartPage/>} />
                     <Route path="/checkout" element={<CheckoutPage/>} />
+                    <Route path="/my-orders" element={<CustomerOrderpage/>} />
+                    <Route path="/setting" element={<SettingPage/>} />
+                    <Route path="/*" element={<NotFound/>} />
+                    
                 </Routes>
+                <BottomNavigationBar/>
             </div>
         </div>
     )

@@ -87,7 +87,7 @@ export default function CartPage() {
             )}
 
             {cart.length > 0 && (
-                <div className="bg-white border w-full max-w-[500px] shadow-2xl rounded-2xl flex items-center justify-between fixed bottom-0 p-4">
+                <div className="bg-white border w-full max-w-[500px] shadow-2xl rounded-2xl flex items-center justify-between fixed lg:bottom-0 bottom-[70px] p-4">
 
                     <p className="text-xl font-bold">
                         Total: {getFormattedPrice(getCartTotal(cart))}

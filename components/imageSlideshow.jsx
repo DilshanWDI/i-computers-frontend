@@ -8,7 +8,7 @@ export default function (props) {
     return (
         <div>
             <div className=" w-[500px] h-[600px] flex flex-col">
-                <img className="w-full aspect-square object-cover " src={images[activeimage]} />
+                <img className="w-full aspect-square object-cover border rounded-2xl " src={images[activeimage]} />
                 <div className="h-[100px] w-full gap-4   flex items-center justify-center">
                     {images.map((item, index) => {
                         return (
