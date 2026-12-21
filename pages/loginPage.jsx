@@ -4,6 +4,8 @@ import { useState } from "react";
 // import toast, { useToasterStore } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
+import { useGoogleLogin } from '@react-oauth/google';
+import api from "../utils/api";
 
 
 export default function LoginPage() {
@@ -15,6 +17,45 @@ export default function LoginPage() {
     const [errorMessage, setErrorMessage] = useState("");
 
     const navigate = useNavigate()
+
+    const googlelogin = useGoogleLogin({
+
+        onSuccess: async (response) => {
+
+            console.log("Google Response:", response)
+
+            try {
+
+                const result = await api.post("/users/google-login", {
+                    token: response.access_token
+                })
+                    localStorage.setItem("token", result.data.token)
+                    toast.success("Google Login Successful")
+                    if (result.data.isAdmin) {
+                        navigate("/admin")
+                    } else {
+                        navigate("/")
+                    }
+               
+
+            } catch (error) {
+
+                console.log("Axios Error:", error)
+                console.log("Error Message:", error.message)
+                console.log("Backend Error:", error.response?.data)
+                console.log("Status Code:", error.response?.status)
+
+                toast.error(
+                    error.response?.data?.message || "Google Login Failed"
+                )
+            }
+        },
+
+        onError: (error) => {
+            console.log("Google OAuth Error:", error)
+            toast.error("Google Authentication Failed")
+        }
+    })
 
     // Login function
     async function handleLogin(e) {
@@ -38,7 +79,7 @@ export default function LoginPage() {
             console.log("Email:", email);
 
             const response = await axios.post(
-                import.meta.env.VITE_API_URL+"/users/login",
+                import.meta.env.VITE_API_URL + "/users/login",
                 {
                     email: email,
                     password: password
@@ -51,16 +92,16 @@ export default function LoginPage() {
             if (response.data.token) {
                 localStorage.setItem(
                     "token",
-                      response.data.token
+                    response.data.token
                 );
             }
-            if(response.data.isAdmin){
-                    navigate("/admin")
-            }else{
-                    navigate("/")
+            if (response.data.isAdmin) {
+                navigate("/admin")
+            } else {
+                navigate("/")
             }
 
-         
+
 
         } catch (error) {
 
@@ -78,7 +119,7 @@ export default function LoginPage() {
                 //     error.response.data.message || "Login failed"
                 // );
 
-            toast.error(error.response.data.message)
+                toast.error(error.response.data.message)
 
             } else {
 
@@ -250,6 +291,7 @@ export default function LoginPage() {
                                 {loading ? "Signing In..." : "Sign In"}
 
                             </button>
+                            <button onClick={googlelogin} className="w-full py-3.5 rounded-xl bg-red-600 text-white font-bold text-lg shadow-lg shadow-green-900/30 hover:bg-red-500 hover:scale-[1.02] " >Sign in With Google</button>
 
                             {/* Register */}
                             <div className="text-center pt-3">

@@ -38,8 +38,10 @@ export default function UserData() {
     <img
         src={user.image}
         alt="Profile"
+        referrerPolicy="no-referrer"
         className="w-10 h-10 lg:w-[50px] lg:h-[50px] aspect-square rounded-full object-cover"
     />
+  
 
     <select
         className="text-white bg-transparent outline-none border-none w-7 lg:w-auto cursor-pointer"
@@ -71,7 +73,7 @@ export default function UserData() {
                     :
                     <>
                         <Link to="/login" className="h-full aspect-square flex justify-center items-center rounded-2xl text-accent text-2xl shadow-2xl shadow-accent" >
-                            <RxAvatar />
+                            {/* <RxAvatar /> */}Login
                         </Link>
                         <Link to="/register" > register</Link>
                     </>
